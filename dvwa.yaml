@@ -1,0 +1,31 @@
+# Profile for scanning a local DVWA instance (security level: low).
+#
+# DVWA requires an authenticated PHP session and a per-level cookie. Obtain a
+# session by logging in (admin/password) and running the setup, then paste the
+# PHPSESSID below. The 'security=low' cookie selects the vulnerable code paths.
+#
+# Example login to grab a cookie:
+#   curl -c jar -b jar http://127.0.0.1:4280/login.php ...   (see docs/EVALUATION.md)
+
+target: http://127.0.0.1:4280
+
+rate_limit: 25
+timeout: 10
+time_based: false
+
+# Fuzz the classic DVWA vulnerability pages. Each takes its input via query.
+extra_paths:
+  - /vulnerabilities/sqli/
+  - /vulnerabilities/xss_r/
+  - /vulnerabilities/xss_s/
+  - /login.php
+
+auth:
+  name: dvwa-admin
+  cookies:
+    security: low
+    PHPSESSID: "REPLACE_WITH_SESSION_ID"
+
+# DVWA's query parameters for its vulnerable pages.
+# The discovery layer will also try generic names (q, id, name, ...).
+probe_ids: ["1", "2"]

@@ -1,0 +1,36 @@
+# Profile for scanning a local OWASP Juice Shop instance.
+#
+# Juice Shop exposes a REST API under /rest and /api, plus a B2B OpenAPI
+# document at /b2b/v2 (swagger.yml in the repo). Many endpoints are reachable
+# unauthenticated; object-scoped ones (baskets, cards, addresses) need a JWT.
+
+target: http://localhost:3000
+spec: null        # set to the path of swagger.yml to parse the B2B API
+
+rate_limit: 30
+timeout: 10
+time_based: false
+
+# Core REST surface worth probing when scanning without a full spec.
+extra_paths:
+  - /rest/products/search
+  - /rest/user/login
+  - /rest/user/whoami
+  - /api/Products
+  - /api/Products/1
+  - /api/Users
+  - /api/Feedbacks
+  - /rest/admin/application-version
+  - /rest/admin/application-configuration
+
+# To exercise the IDOR / auth-replay module, log in via
+#   POST /rest/user/login {email,password}
+# and paste the returned JWT for two different users here.
+# auth:
+#   name: userA
+#   bearer: "eyJ..."
+# other_auth:
+#   name: userB
+#   bearer: "eyJ..."
+
+probe_ids: ["1", "2", "3", "4", "5"]

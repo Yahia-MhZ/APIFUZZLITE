@@ -1,0 +1,175 @@
+{
+  "results": [
+    {
+      "target": "OWASP Juice Shop",
+      "base_url": "http://localhost:3000",
+      "endpoints": 5,
+      "requests_sent": 28,
+      "duration_s": 0.46,
+      "throughput_rps": 60.87,
+      "total_findings": 5,
+      "by_severity": {
+        "Critical": 1,
+        "High": 2,
+        "Medium": 0,
+        "Low": 2,
+        "Info": 0
+      },
+      "ground_truth_total": 5,
+      "ground_truth_detected": 5,
+      "detection_rate": 1.0,
+      "false_positives": 0,
+      "missed": [],
+      "findings_brief": [
+        {
+          "name": "SQL Injection (error-based)",
+          "detector": "sqli",
+          "severity": "Critical",
+          "endpoint": "GET /rest/products/search",
+          "parameter": "q",
+          "confidence": "firm"
+        },
+        {
+          "name": "Broken Object-Level Authorization (IDOR/BOLA)",
+          "detector": "idor",
+          "severity": "High",
+          "endpoint": "GET /api/Users/1",
+          "parameter": "/api/Users/1",
+          "confidence": "firm"
+        },
+        {
+          "name": "Broken Object-Level Authorization (IDOR/BOLA)",
+          "detector": "idor",
+          "severity": "High",
+          "endpoint": "GET /rest/basket/1",
+          "parameter": "/rest/basket/1",
+          "confidence": "firm"
+        },
+        {
+          "name": "Missing security headers",
+          "detector": "headers",
+          "severity": "Low",
+          "endpoint": "GET /rest/products/search",
+          "parameter": null,
+          "confidence": "firm"
+        },
+        {
+          "name": "Verbose error / stack-trace leakage",
+          "detector": "stacktrace",
+          "severity": "Low",
+          "endpoint": "GET /rest/products/search",
+          "parameter": "q",
+          "confidence": "tentative"
+        }
+      ]
+    },
+    {
+      "target": "DVWA",
+      "base_url": "http://127.0.0.1:4280",
+      "endpoints": 4,
+      "requests_sent": 92,
+      "duration_s": 0.21,
+      "throughput_rps": 438.1,
+      "total_findings": 7,
+      "by_severity": {
+        "Critical": 1,
+        "High": 1,
+        "Medium": 3,
+        "Low": 1,
+        "Info": 1
+      },
+      "ground_truth_total": 4,
+      "ground_truth_detected": 4,
+      "detection_rate": 1.0,
+      "false_positives": 0,
+      "missed": [],
+      "findings_brief": [
+        {
+          "name": "SQL Injection (error-based)",
+          "detector": "sqli",
+          "severity": "Critical",
+          "endpoint": "GET /vulnerabilities/sqli/",
+          "parameter": "id",
+          "confidence": "firm"
+        },
+        {
+          "name": "Reflected Cross-Site Scripting (XSS)",
+          "detector": "xss",
+          "severity": "High",
+          "endpoint": "GET /vulnerabilities/xss_r/",
+          "parameter": "name",
+          "confidence": "firm"
+        },
+        {
+          "name": "Insecure cookie flags",
+          "detector": "headers",
+          "severity": "Medium",
+          "endpoint": "GET /vulnerabilities/sqli/",
+          "parameter": "security",
+          "confidence": "firm"
+        },
+        {
+          "name": "Insecure cookie flags",
+          "detector": "headers",
+          "severity": "Medium",
+          "endpoint": "GET /vulnerabilities/sqli/",
+          "parameter": "PHPSESSID",
+          "confidence": "firm"
+        },
+        {
+          "name": "Verbose error / stack-trace leakage",
+          "detector": "stacktrace",
+          "severity": "Medium",
+          "endpoint": "GET /vulnerabilities/sqli/",
+          "parameter": "id",
+          "confidence": "firm"
+        },
+        {
+          "name": "Missing security headers",
+          "detector": "headers",
+          "severity": "Low",
+          "endpoint": "GET /vulnerabilities/sqli/",
+          "parameter": null,
+          "confidence": "firm"
+        },
+        {
+          "name": "Information disclosure via response headers",
+          "detector": "headers",
+          "severity": "Info",
+          "endpoint": "GET /vulnerabilities/sqli/",
+          "parameter": null,
+          "confidence": "firm"
+        }
+      ]
+    },
+    {
+      "target": "Clean Reference API",
+      "base_url": "http://localhost:5090",
+      "endpoints": 5,
+      "requests_sent": 54,
+      "duration_s": 0.09,
+      "throughput_rps": 600.0,
+      "total_findings": 0,
+      "by_severity": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Info": 0
+      },
+      "ground_truth_total": 0,
+      "ground_truth_detected": 0,
+      "detection_rate": null,
+      "false_positives": 0,
+      "missed": [],
+      "findings_brief": []
+    }
+  ],
+  "aggregate": {
+    "overall_detection_rate": 1.0,
+    "total_known_vulns": 9,
+    "total_detected": 9,
+    "clean_api_false_positives": 0,
+    "mean_throughput_rps": 366.32
+  }
+}

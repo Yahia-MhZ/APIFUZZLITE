@@ -1,0 +1,240 @@
+{
+  "tool": "APIFUZZLITE",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-23T14:20:00.264268+00:00",
+  "target": "http://localhost:3000/",
+  "scan": {
+    "target": "http://localhost:3000/",
+    "started_at": "2026-12-23T14:19:59.807162+00:00",
+    "finished_at": "2026-12-23T14:20:00.262786+00:00",
+    "endpoints_discovered": 5,
+    "requests_sent": 28,
+    "duration_s": 0.46,
+    "errors": 0,
+    "requests_per_second": 60.87
+  },
+  "configuration": {
+    "evaluation": true
+  },
+  "summary": {
+    "total_findings": 5,
+    "by_severity": {
+      "Critical": 1,
+      "High": 2,
+      "Medium": 0,
+      "Low": 2,
+      "Info": 0
+    },
+    "by_detector": {
+      "sqli": 1,
+      "idor": 2,
+      "headers": 1,
+      "stacktrace": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "57a467710c52",
+      "detector": "sqli",
+      "name": "SQL Injection (error-based)",
+      "severity": "Critical",
+      "severity_rank": 5,
+      "endpoint": "GET /rest/products/search",
+      "parameter": "q",
+      "confidence": "firm",
+      "cwe": "CWE-89",
+      "owasp_api": "API8:2023 Security Misconfiguration / Injection",
+      "evidence": "Payload \"')\" elicited a database error (HTTP 500); matched signature: 'SQLITE_ERROR'",
+      "remediation": "Use parameterised queries / prepared statements for all database access and never concatenate user input into SQL. Disable verbose DB errors in production.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://localhost:3000/rest/products/search?q=%27%29",
+        "request_headers": {
+          "Authorization": "Bearer <redacted-token>"
+        },
+        "request_body": null,
+        "status_code": 500,
+        "response_headers": {
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Permissions-Policy": "payment=(self)",
+          "X-Recruiting": "/#/jobs",
+          "Content-Type": "text/html; charset=utf-8",
+          "Vary": "Accept-Encoding",
+          "Date": "Wed, 23 Dec 2026 14:19:59 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "response_snippet": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: SQLITE_ERROR: near &quot;)&quot;: syntax error</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: SQLITE_ERROR: near &quot;)&quot;: syntax error</h2>\n      <ul id=\"stacktrace\"></ul>\n    </div>\n  </body>\n</html>\n",
+        "elapsed_ms": 19.6,
+        "error": null,
+        "curl": "curl -i -X GET 'http://localhost:3000/rest/products/search?q=%27%29' \\\n     -H 'Authorization: <redacted-token>'"
+      }
+    },
+    {
+      "id": "1508600bafb6",
+      "detector": "idor",
+      "name": "Broken Object-Level Authorization (IDOR/BOLA)",
+      "severity": "High",
+      "severity_rank": 4,
+      "endpoint": "GET /api/Users/1",
+      "parameter": "/api/Users/1",
+      "confidence": "firm",
+      "cwe": "CWE-639",
+      "owasp_api": "API1:2023 Broken Object Level Authorization",
+      "evidence": "Object at /api/Users/1 is access-controlled (anonymous -> HTTP 401) yet is readable by a second authenticated user (userB) with a near-identical body (similarity 100%). Per-object ownership is not enforced.",
+      "remediation": "Enforce per-request authorization comparing the authenticated principal against the owner of the referenced object; never rely on id secrecy.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/Users/1",
+        "request_headers": {
+          "Authorization": "Bearer <redacted-token>"
+        },
+        "request_body": null,
+        "status_code": 200,
+        "response_headers": {
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Permissions-Policy": "payment=(self)",
+          "X-Recruiting": "/#/jobs",
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Length": "301",
+          "ETag": "W/\"12d-0yqBiaIdD+tuzekpEwTUE2e53W8\"",
+          "Vary": "Accept-Encoding",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5"
+        },
+        "response_snippet": "{\"status\":\"success\",\"data\":{\"id\":1,\"username\":\"\",\"email\":\"admin@juice-sh.op\",\"role\":\"admin\",\"deluxeToken\":\"\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-12-23T13:58:00.644Z\",\"updatedAt\":\"2026-12-23T13:58:00.644Z\",\"deletedAt\":null}}",
+        "elapsed_ms": 12.72,
+        "error": null,
+        "curl": "curl -i -X GET 'http://localhost:3000/api/Users/1' \\\n     -H 'Authorization: <redacted-token>'"
+      }
+    },
+    {
+      "id": "f25a51039579",
+      "detector": "idor",
+      "name": "Broken Object-Level Authorization (IDOR/BOLA)",
+      "severity": "High",
+      "severity_rank": 4,
+      "endpoint": "GET /rest/basket/1",
+      "parameter": "/rest/basket/1",
+      "confidence": "firm",
+      "cwe": "CWE-639",
+      "owasp_api": "API1:2023 Broken Object Level Authorization",
+      "evidence": "Object at /rest/basket/1 is access-controlled (anonymous -> HTTP 401) yet is readable by a second authenticated user (userB) with a near-identical body (similarity 100%). Per-object ownership is not enforced.",
+      "remediation": "Enforce per-request authorization comparing the authenticated principal against the owner of the referenced object; never rely on id secrecy.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://localhost:3000/rest/basket/1",
+        "request_headers": {
+          "Authorization": "Bearer <redacted-token>"
+        },
+        "request_body": null,
+        "status_code": 200,
+        "response_headers": {
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Permissions-Policy": "payment=(self)",
+          "X-Recruiting": "/#/jobs",
+          "Content-Type": "application/json; charset=utf-8",
+          "ETag": "W/\"7ca-MjG5ydKpzXF0cDHpzzbd3d9vJIo\"",
+          "Vary": "Accept-Encoding",
+          "Content-Encoding": "gzip",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "response_snippet": "{\"status\":\"success\",\"data\":{\"id\":1,\"coupon\":null,\"UserId\":1,\"createdAt\":\"2026-12-23T13:58:01.223Z\",\"updatedAt\":\"2026-12-23T13:58:01.223Z\",\"Products\":[{\"id\":1,\"name\":\"Apple Juice (1000ml)\",\"description\":\"The all-time classic.\",\"price\":1.99,\"deluxePrice\":0.99,\"image\":\"apple_juice.jpg\",\"alternateImages\":[{\"file\":\"apple_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"apple_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"apple_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23T13:58:01.138Z\",\"updatedAt\":\"2026-12-23T13:58:01.138Z\",\"deletedAt\":null,\"BasketItem\":{\"ProductId\":1,\"BasketId\":1,\"id\":1,\"quantity\":2,\"createdAt\":\"2026-12-23T13:58:01.240Z\",\"updatedAt\":\"2026-12-23T13:58:01.240Z\"}},{\"id\":2,\"name\":\"Orange Juice (1000ml)\",\"description\":\"Made from oranges hand-picked by Uncle Dittmeyer.\",\"price\":2.99,\"deluxePrice\":2.49,\"image\":\"orange_juice.jpg\",\"alternateImages\":[{\"file\":\"orange_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"orange_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"orange_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23T13:58:01.138Z\",\"updatedAt\":\"2026-12-23T13:58:01.138Z\",\"deletedAt\":null,\"BasketItem\":{\"ProductId\":2,\"BasketId\":1,\"id\":2,\"quantity\":3,\"createdAt\":\"2026-12-23T13:58:01.240Z\",\"updatedAt\":\"2026-12-23T13:58:01.240Z\"}},{\"id\":3,\"name\":\"Eggfruit Juice (500ml)\",\"description\":\"Now with even more exotic flavour.\",\"price\":8.99,\"deluxePrice\":8.99,\"image\":\"eggfruit_juice.jpg\",\"alternateImages\":[{\"file\":\"eggfruit_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"eggfruit_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"eggfruit_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23T13:58:01.138Z\",\"updatedAt\":\"2026-12-23T13:58:01.138Z\",\"deletedAt\":null,\"BasketItem\":{\"ProductId\":3,\"BasketId\":1,\"id\":3,\"quantity\":1,\"createdAt\":\"2026-12-23T13:58:01.240Z\",\"updatedAt\":\"2026-12-23T13:58:01.240Z\"}}]}}",
+        "elapsed_ms": 16.23,
+        "error": null,
+        "curl": "curl -i -X GET 'http://localhost:3000/rest/basket/1' \\\n     -H 'Authorization: <redacted-token>'"
+      }
+    },
+    {
+      "id": "882de8b239d6",
+      "detector": "headers",
+      "name": "Missing security headers",
+      "severity": "Low",
+      "severity_rank": 2,
+      "endpoint": "GET /rest/products/search",
+      "parameter": null,
+      "confidence": "firm",
+      "cwe": "CWE-693",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Response is missing: Content-Security-Policy, Referrer-Policy",
+      "remediation": "Define a CSP to constrain script/style sources.; Set a Referrer-Policy such as 'no-referrer'.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://localhost:3000/rest/products/search",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 200,
+        "response_headers": {
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Permissions-Policy": "payment=(self)",
+          "X-Recruiting": "/#/jobs",
+          "Content-Type": "application/json; charset=utf-8",
+          "ETag": "W/\"6962-IXicQWtq7xy/xoLSn4YvhoNv764\"",
+          "Vary": "Accept-Encoding",
+          "Content-Encoding": "gzip",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "response_snippet": "{\"status\":\"success\",\"data\":[{\"id\":1,\"name\":\"Apple Juice (1000ml)\",\"description\":\"The all-time classic.\",\"price\":1.99,\"deluxePrice\":0.99,\"image\":\"apple_juice.jpg\",\"alternateImages\":[{\"file\":\"apple_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"apple_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"apple_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.138 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.138 +00:00\",\"deletedAt\":null},{\"id\":24,\"name\":\"Apple Pomace\",\"description\":\"Finest pressings of apples. Allergy disclaimer: Might contain traces of worms. Can be <a href=\\\"/#recycle\\\">sent back to us</a> for recycling.\",\"price\":0.89,\"deluxePrice\":0.89,\"image\":\"apple_pressings.jpg\",\"alternateImages\":[{\"file\":\"apple_pressings-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"apple_pressings-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"apple_pressings-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.138 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.138 +00:00\",\"deletedAt\":null},{\"id\":6,\"name\":\"Banana Juice (1000ml)\",\"description\":\"Monkeys love it the most.\",\"price\":1.99,\"deluxePrice\":1.99,\"image\":\"banana_juice.jpg\",\"alternateImages\":[{\"file\":\"banana_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"banana_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"banana_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.138 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.138 +00:00\",\"deletedAt\":null},{\"id\":52,\"name\":\"Basil Smoothie\",\"description\":\"A unique blend of fresh basil and ginger for a healthy kick.\",\"price\":2.99,\"deluxePrice\":2.99,\"image\":\"basil_smoothie.jpg\",\"alternateImages\":[{\"file\":\"basil_smoothie-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"basil_smoothie-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"basil_smoothie-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.139 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.139 +00:00\",\"deletedAt\":null},{\"id\":51,\"name\":\"Berry Juice (1000ml)\",\"description\":\"A delicious blend of fresh forest berries.\",\"price\":3.49,\"deluxePrice\":3.49,\"image\":\"berry_juice.jpg\",\"alternateImages\":[{\"file\":\"berry_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"berry_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"berry_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.139 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.139 +00:00\",\"deletedAt\":null},{\"id\":42,\"name\":\"Best Juice Shop Salesman Artwork\",\"description\":\"Unique digital painting depicting Stan, our most qualified and almost profitable salesman. He made a succesful carreer in selling used ships, coffins, krypts, crosses, real estate, life insurance, restaurant supplies, voodoo enhanced asbestos and courtroom souvenirs before <em>finally</em> adding his expertise to the Juice Shop marketing team.\",\"price\":5000,\"deluxePrice\":5000,\"image\":\"artwork2.jpg\",\"alternateImages\":[{\"file\":\"artwork2-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"artwork2-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"artwork2-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.139 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.139 +00:00\",\"deletedAt\":null},{\"id\":53,\"name\":\"Brag\u0103 (500ml)\",\"description\":\"Traditional Balkan drink made from fermented millet. Lightly sweet-sour, refreshing, and naturally energizing.\",\"price\":2.49,\"deluxePrice\":2.49,\"image\":\"braga.jpg\",\"alternateImages\":[{\"file\":\"braga-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"braga-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"braga-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-12-23 13:58:01.139 +00:00\",\"updatedAt\":\"2026-12-23 13:58:01.139 +00:00\",\"deletedAt\":null},{\"id\":30,\"name\":\"Carrot Juice (1000ml)\",\"description\":\"As the old German saying goes: \\\"Carrots are good for the eyes. ",
+        "elapsed_ms": 14.79,
+        "error": null,
+        "curl": "curl -i -X GET 'http://localhost:3000/rest/products/search'"
+      }
+    },
+    {
+      "id": "18d66658cdd1",
+      "detector": "stacktrace",
+      "name": "Verbose error / stack-trace leakage",
+      "severity": "Low",
+      "severity_rank": 2,
+      "endpoint": "GET /rest/products/search",
+      "parameter": "q",
+      "confidence": "tentative",
+      "cwe": "CWE-209",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Input \"')\" produced an unhandled HTTP 500 (no sanitised error response).",
+      "remediation": "Return generic error responses to clients, log details server-side only, and disable debug/stack-trace output in production.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://localhost:3000/rest/products/search?q=%27%29",
+        "request_headers": {
+          "Authorization": "Bearer <redacted-token>"
+        },
+        "request_body": null,
+        "status_code": 500,
+        "response_headers": {
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Permissions-Policy": "payment=(self)",
+          "X-Recruiting": "/#/jobs",
+          "Content-Type": "text/html; charset=utf-8",
+          "Vary": "Accept-Encoding",
+          "Date": "Wed, 23 Dec 2026 14:19:59 GMT",
+          "Connection": "keep-alive",
+          "Keep-Alive": "timeout=5",
+          "Transfer-Encoding": "chunked"
+        },
+        "response_snippet": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: SQLITE_ERROR: near &quot;)&quot;: syntax error</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: SQLITE_ERROR: near &quot;)&quot;: syntax error</h2>\n      <ul id=\"stacktrace\"></ul>\n    </div>\n  </body>\n</html>\n",
+        "elapsed_ms": 17.81,
+        "error": null,
+        "curl": "curl -i -X GET 'http://localhost:3000/rest/products/search?q=%27%29' \\\n     -H 'Authorization: <redacted-token>'"
+      }
+    }
+  ]
+}

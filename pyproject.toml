@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apifuzzlite"
+version = "1.0.0"
+description = "Black-box DAST and REST API security fuzzer"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Mohamed EL HARCHALI" },
+    { name = "Mehzoum Yahia El Mehdi" },
+]
+keywords = ["security", "dast", "fuzzer", "api", "owasp", "pentest"]
+dependencies = [
+    "requests>=2.28",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "Flask>=2.2"]
+
+[project.urls]
+Repository = "https://github.com/Yahia-MhZ/APIFUZZLITE"
+
+[project.scripts]
+apifuzzlite = "apifuzzlite.cli:main"
+
+[tool.setuptools]
+packages = ["apifuzzlite", "apifuzzlite.detectors"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

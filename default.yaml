@@ -1,0 +1,28 @@
+# Default scan profile. Copy and adapt per target.
+# Any field here can be overridden by a command-line flag.
+
+target: http://localhost:8080
+# spec: swagger.yml           # optional OpenAPI/Swagger document
+
+rate_limit: 20                 # requests/second
+timeout: 10
+retries: 1
+time_based: false             # enable slower blind-SQLi timing checks
+sqli_delay: 5
+
+# enable: sqli,xss,stacktrace,headers,idor   # default is all
+
+# Optional authentication context for the "primary" user.
+# auth:
+#   name: primary
+#   bearer: "eyJ..."
+#   headers: { X-Api-Key: "..." }
+#   cookies: { session: "..." }
+
+# A second identity used by the IDOR / auth-replay detector.
+# other_auth:
+#   name: second-user
+#   bearer: "eyJ..."
+
+# Object ids substituted into /{id} style paths for IDOR enumeration.
+probe_ids: ["1", "2", "3"]

@@ -1,0 +1,291 @@
+{
+  "tool": "APIFUZZLITE",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-23T14:20:00.475997+00:00",
+  "target": "http://127.0.0.1:4280/",
+  "scan": {
+    "target": "http://127.0.0.1:4280/",
+    "started_at": "2026-12-23T14:20:00.265313+00:00",
+    "finished_at": "2026-12-23T14:20:00.475334+00:00",
+    "endpoints_discovered": 4,
+    "requests_sent": 92,
+    "duration_s": 0.21,
+    "errors": 0,
+    "requests_per_second": 438.1
+  },
+  "configuration": {
+    "evaluation": true
+  },
+  "summary": {
+    "total_findings": 7,
+    "by_severity": {
+      "Critical": 1,
+      "High": 1,
+      "Medium": 3,
+      "Low": 1,
+      "Info": 1
+    },
+    "by_detector": {
+      "sqli": 1,
+      "xss": 1,
+      "headers": 4,
+      "stacktrace": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "8dc07e5562a1",
+      "detector": "sqli",
+      "name": "SQL Injection (error-based)",
+      "severity": "Critical",
+      "severity_rank": 5,
+      "endpoint": "GET /vulnerabilities/sqli/",
+      "parameter": "id",
+      "confidence": "firm",
+      "cwe": "CWE-89",
+      "owasp_api": "API8:2023 Security Misconfiguration / Injection",
+      "evidence": "Payload \"'\" elicited a database error (HTTP 200); matched signature: 'mysqli_sql_exception'",
+      "remediation": "Use parameterised queries / prepared statements for all database access and never concatenate user input into SQL. Disable verbose DB errors in production.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/?Submit=Submit&id=%27",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 200,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Pragma": "no-cache",
+          "Content-type": "text/html; charset=UTF-8"
+        },
+        "response_snippet": "<br />\n<b>Fatal error</b>:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''''' at line 1 in /home/claude/dvwa/vulnerabilities/sqli/source/low.php:11\nStack trace:\n#0 /home/claude/dvwa/vulnerabilities/sqli/source/low.php(11): mysqli_query()\n#1 /home/claude/dvwa/vulnerabilities/sqli/index.php(34): require_once('...')\n#2 {main}\n  thrown in <b>/home/claude/dvwa/vulnerabilities/sqli/source/low.php</b> on line <b>11</b><br />\n",
+        "elapsed_ms": 3.78,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/sqli/?Submit=Submit&id=%27'"
+      }
+    },
+    {
+      "id": "e84b27596bf7",
+      "detector": "xss",
+      "name": "Reflected Cross-Site Scripting (XSS)",
+      "severity": "High",
+      "severity_rank": 4,
+      "endpoint": "GET /vulnerabilities/xss_r/",
+      "parameter": "name",
+      "confidence": "firm",
+      "cwe": "CWE-79",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Payload reflected unencoded in an HTML response (Content-Type: text/html;charset=utf-8). Marker: apifzl_71b4f725",
+      "remediation": "Contextually output-encode user input (HTML entity encoding for element content, attribute encoding in attributes) and apply a restrictive Content-Security-Policy as defence in depth.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_r/?name=%3Cscript%3Eapifzl_71b4f725%3D1%3C%2Fscript%3E",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 200,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Pragma": "no-cache",
+          "X-XSS-Protection": "0",
+          "Cache-Control": "no-cache, must-revalidate",
+          "Content-Type": "text/html;charset=utf-8",
+          "Expires": "Tue, 23 Jun 2009 12:00:00 GMT"
+        },
+        "response_snippet": "<!DOCTYPE html>\n\n<html lang=\"en-GB\">\n\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n\n\t\t<title>Vulnerability: Reflected Cross Site Scripting (XSS) :: Damn Vulnerable Web Application (DVWA)</title>\n\n\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"../../dvwa/css/main.css\" />\n\n\t\t<link rel=\"icon\" type=\"\\image/ico\" href=\"../../favicon.ico\" />\n\n\t\t<script type=\"text/javascript\" src=\"../../dvwa/js/dvwaPage.js\"></script>\n\n\t</head>\n\n\t<body class=\"home light\">\n\t\t<div id=\"container\">\n\n\t\t\t<div id=\"header\">\n\n\t\t\t\t<img src=\"../../dvwa/images/logo.png\" alt=\"Damn Vulnerable Web Application\" />\n                <a href=\"#\" onclick=\"javascript:toggleTheme();\" class=\"theme-icon\" title=\"Toggle theme between light and dark.\">\n                    <img src=\"../../dvwa/images/theme-light-dark.png\" alt=\"Damn Vulnerable Web Application\" />\n                </a>\n\t\t\t</div>\n\n\t\t\t<div id=\"main_menu\">\n\n\t\t\t\t<div id=\"main_menu_padded\">\n\t\t\t\t<ul class=\"menuBlocks\"><li class=\"\"><a href=\"../../.\">Home</a></li>\n<li class=\"\"><a href=\"../../instructions.php\">Instructions</a></li>\n<li class=\"\"><a href=\"../../setup.php\">Setup / Reset DB</a></li>\n</ul><ul class=\"menuBlocks\"><li class=\"\"><a href=\"../../vulnerabilities/brute/\">Brute Force</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/exec/\">Command Injection</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/csrf/\">CSRF</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/fi/.?page=include.php\">File Inclusion</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/upload/\">File Upload</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/captcha/\">Insecure CAPTCHA</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/sqli/\">SQL Injection</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/sqli_blind/\">SQL Injection (Blind)</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/weak_id/\">Weak Session IDs</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/xss_d/\">XSS (DOM)</a></li>\n<li class=\"selected\"><a href=\"../../vulnerabilities/xss_r/\">XSS (Reflected)</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/xss_s/\">XSS (Stored)</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/csp/\">CSP Bypass</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/javascript/\">JavaScript Attacks</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/authbypass/\">Authorisation Bypass</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/open_redirect/\">Open HTTP Redirect</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/cryptography/\">Cryptography</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/api/\">API</a></li>\n<li class=\"\"><a href=\"../../vulnerabilities/ai/\">AI Assistant</a></li>\n</ul><ul class=\"menuBlocks\"><li class=\"\"><a href=\"../../security.php\">DVWA Security</a></li>\n<li class=\"\"><a href=\"../../phpinfo.php\">PHP Info</a></li>\n<li class=\"\"><a href=\"../../about.php\">About</a></li>\n</ul><ul class=\"menuBlocks\"><li class=\"\"><a href=\"../../logout.php\">Logout</a></li>\n</ul>\n\t\t\t\t</div>\n\n\t\t\t</div>\n\n\t\t\t<div id=\"main_body\">\n\n\t\t\t\t\r\n<div class=\"body_padded\">\r\n\t<h1>Vulnerability: Reflected Cross Site Scripting (XSS)</h1>\r\n\r\n\t<div class=\"vulnerable_code_area\">\r\n\t\t<form name=\"XSS\" action=\"#\" method=\"GET\">\r\n\t\t\t<p>\r\n\t\t\t\tWhat's your name?\r\n\t\t\t\t<input type=\"text\" name=\"name\">\r\n\t\t\t\t<input type=\"submit\" value=\"Submit\">\r\n\t\t\t</p>\n\r\n\t\t</form>\r\n\t\t<pre>Hello <script>apifzl_71b4f725=1</script></pre>\r\n\t</div>\r\n\r\n\t<h2>More Information</h2>\r\n\t<ul>\r\n\t\t<li><a href=\"https://owasp.org/www-community/attacks/xss/\" target=\"_blank\">https://owasp.org/www-community/attacks/xss/</a></li>\r\n\t\t<li><a href=\"https://owasp.org/www-community/xss-filter-evasion-cheatsheet\" target=\"_blank\">https://owasp.org/www-community/xss-filter-evasion-cheatsheet</a></li>\r\n\t\t<li><a href=\"https://en.wikipedia.org/wiki/Cross-site_scripting\" target=\"_blank\">https://en.wikipedia.org/wiki/Cross-site_scripting</a></li>\r\n\t\t<li><a href=\"https://www.cgisecurity.com/xss-faq.html\" target=\"_blank\">https://www.cgisecurity.com/xss-faq.html</a></li>\r\n\t\t<li><a href=\"https://",
+        "elapsed_ms": 1.67,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/xss_r/?name=%3Cscript%3Eapifzl_71b4f725%3D1%3C%2Fscript%3E'"
+      }
+    },
+    {
+      "id": "840a1f4b31a2",
+      "detector": "headers",
+      "name": "Insecure cookie flags",
+      "severity": "Medium",
+      "severity_rank": 3,
+      "endpoint": "GET /vulnerabilities/sqli/",
+      "parameter": "security",
+      "confidence": "firm",
+      "cwe": "CWE-1004",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Cookie 'security' is set without: HttpOnly, SameSite",
+      "remediation": "Set HttpOnly on session cookies, Secure on all cookies over HTTPS, and an explicit SameSite attribute (Lax or Strict).",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 302,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Set-Cookie": "security=low; path=/, PHPSESSID=<redacted>; expires=Thu, 24 Dec 2026 14:20:00 GMT; Max-Age=86400; path=/; domain=127.0.0.1",
+          "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Pragma": "no-cache",
+          "Location": "../../login.php",
+          "Content-type": "text/html; charset=UTF-8"
+        },
+        "response_snippet": "",
+        "elapsed_ms": 1.73,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/sqli/'"
+      }
+    },
+    {
+      "id": "afc031ef9f80",
+      "detector": "headers",
+      "name": "Insecure cookie flags",
+      "severity": "Medium",
+      "severity_rank": 3,
+      "endpoint": "GET /vulnerabilities/sqli/",
+      "parameter": "PHPSESSID",
+      "confidence": "firm",
+      "cwe": "CWE-1004",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Cookie 'PHPSESSID' is set without: HttpOnly, SameSite",
+      "remediation": "Set HttpOnly on session cookies, Secure on all cookies over HTTPS, and an explicit SameSite attribute (Lax or Strict).",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 302,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Set-Cookie": "security=low; path=/, PHPSESSID=<redacted>; expires=Thu, 24 Dec 2026 14:20:00 GMT; Max-Age=86400; path=/; domain=127.0.0.1",
+          "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Pragma": "no-cache",
+          "Location": "../../login.php",
+          "Content-type": "text/html; charset=UTF-8"
+        },
+        "response_snippet": "",
+        "elapsed_ms": 1.73,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/sqli/'"
+      }
+    },
+    {
+      "id": "83b211dd315a",
+      "detector": "stacktrace",
+      "name": "Verbose error / stack-trace leakage",
+      "severity": "Medium",
+      "severity_rank": 3,
+      "endpoint": "GET /vulnerabilities/sqli/",
+      "parameter": "id",
+      "confidence": "firm",
+      "cwe": "CWE-209",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Input \"'\" produced HTTP 200 with an internal error signature: 'Stack trace:'",
+      "remediation": "Return generic error responses to clients, log details server-side only, and disable debug/stack-trace output in production.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/?Submit=Submit&id=%27",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 200,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Pragma": "no-cache",
+          "Content-type": "text/html; charset=UTF-8"
+        },
+        "response_snippet": "<br />\n<b>Fatal error</b>:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''''' at line 1 in /home/claude/dvwa/vulnerabilities/sqli/source/low.php:11\nStack trace:\n#0 /home/claude/dvwa/vulnerabilities/sqli/source/low.php(11): mysqli_query()\n#1 /home/claude/dvwa/vulnerabilities/sqli/index.php(34): require_once('...')\n#2 {main}\n  thrown in <b>/home/claude/dvwa/vulnerabilities/sqli/source/low.php</b> on line <b>11</b><br />\n",
+        "elapsed_ms": 1.48,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/sqli/?Submit=Submit&id=%27'"
+      }
+    },
+    {
+      "id": "e033479e8a86",
+      "detector": "headers",
+      "name": "Missing security headers",
+      "severity": "Low",
+      "severity_rank": 2,
+      "endpoint": "GET /vulnerabilities/sqli/",
+      "parameter": null,
+      "confidence": "firm",
+      "cwe": "CWE-693",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Response is missing: Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy",
+      "remediation": "Define a CSP to constrain script/style sources.; Set 'X-Content-Type-Options: nosniff'.; Set 'X-Frame-Options: DENY' or a frame-ancestors CSP.; Set a Referrer-Policy such as 'no-referrer'.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 302,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Set-Cookie": "security=low; path=/, PHPSESSID=<redacted>; expires=Thu, 24 Dec 2026 14:20:00 GMT; Max-Age=86400; path=/; domain=127.0.0.1",
+          "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Pragma": "no-cache",
+          "Location": "../../login.php",
+          "Content-type": "text/html; charset=UTF-8"
+        },
+        "response_snippet": "",
+        "elapsed_ms": 1.73,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/sqli/'"
+      }
+    },
+    {
+      "id": "531d642adfcc",
+      "detector": "headers",
+      "name": "Information disclosure via response headers",
+      "severity": "Info",
+      "severity_rank": 1,
+      "endpoint": "GET /vulnerabilities/sqli/",
+      "parameter": null,
+      "confidence": "firm",
+      "cwe": "CWE-200",
+      "owasp_api": "API8:2023 Security Misconfiguration",
+      "evidence": "Server exposes implementation details: x-powered-by: PHP/8.3.6",
+      "remediation": "Remove or obfuscate Server / X-Powered-By headers.",
+      "exchange": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "request_headers": {},
+        "request_body": null,
+        "status_code": 302,
+        "response_headers": {
+          "Host": "127.0.0.1:4280",
+          "Date": "Wed, 23 Dec 2026 14:20:00 GMT",
+          "Connection": "close",
+          "X-Powered-By": "PHP/8.3.6",
+          "Set-Cookie": "security=low; path=/, PHPSESSID=<redacted>; expires=Thu, 24 Dec 2026 14:20:00 GMT; Max-Age=86400; path=/; domain=127.0.0.1",
+          "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Pragma": "no-cache",
+          "Location": "../../login.php",
+          "Content-type": "text/html; charset=UTF-8"
+        },
+        "response_snippet": "",
+        "elapsed_ms": 1.73,
+        "error": null,
+        "curl": "curl -i -X GET 'http://127.0.0.1:4280/vulnerabilities/sqli/'"
+      }
+    }
+  ]
+}
