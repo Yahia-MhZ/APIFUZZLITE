@@ -5,6 +5,14 @@ from .sqli import SQLiDetector
 from .stacktrace import StackTraceDetector
 from .xss import XSSDetector
 
+ALL_DETECTORS = {
+    "sqli": SQLiDetector,
+    "xss": XSSDetector,
+    "stacktrace": StackTraceDetector,
+    "headers": HeadersDetector,
+    "idor": IDORDetector,
+}
+
 __all__ = [
     "Detector",
     "HeadersDetector",
@@ -12,4 +20,5 @@ __all__ = [
     "SQLiDetector",
     "StackTraceDetector",
     "XSSDetector",
+    "ALL_DETECTORS",
 ]
